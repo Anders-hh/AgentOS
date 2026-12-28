@@ -1,220 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" role="img" aria-label="AgentOS System Architecture">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="AgentOS 系统架构总览">
   <defs>
     <style>
-      .font-sans { font-family: "Inter", "Plus Jakarta Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
-      .font-mono { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
-      .title { font-size: 16px; font-weight: 700; fill: #09090b; }
-      .subtitle { font-size: 11.5px; font-weight: 500; fill: #52525b; }
-      .zone-label { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; fill: #18181b; }
-      .node-title { font-size: 12.5px; font-weight: 700; fill: #09090b; }
-      .node-sub { font-size: 10.5px; font-weight: 500; fill: #52525b; }
-      .node-mono { font-size: 10px; font-weight: 600; fill: #3f3f46; }
-      .badge-text { font-size: 9.5px; font-weight: 700; fill: #ffffff; }
-      .edge-label { font-size: 10px; font-weight: 600; fill: #52525b; }
+      .sans { font-family: "PingFang SC", "Microsoft YaHei", "Plus Jakarta Sans", system-ui, sans-serif; }
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+      .zone { font-size: 12px; font-weight: 700; fill: #18181b; }
+      .node { font-size: 13px; font-weight: 700; fill: #09090b; }
+      .sub { font-size: 11px; font-weight: 500; fill: #71717a; }
+      .white-node { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .white-sub { font-size: 11px; font-weight: 500; fill: #d4d4d8; }
+      .edge { font-size: 10.5px; font-weight: 600; fill: #71717a; }
     </style>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#3f3f46"/>
     </marker>
-    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#09090b"/>
     </marker>
-    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#d97706"/>
-    </marker>
-    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="118%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#09090b" flood-opacity="0.06"/>
-    </filter>
-    <pattern id="dot-grid" width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="0.9" fill="#d4d4d8"/>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.85" fill="#d4d4d8"/>
     </pattern>
   </defs>
 
-  <!-- Pure White Academic Canvas -->
-  <rect width="1280" height="560" fill="#ffffff" rx="10"/>
+  <!-- Clean White Canvas -->
+  <rect width="1200" height="380" fill="#ffffff" rx="10"/>
 
-  <!-- Top Academic Figure Header -->
-  <text x="28" y="32" class="font-sans title">AgentOS: Decoupled Build-to-Delivery Multi-Agent Architecture for Enterprise Data Value Conversion</text>
-  <text x="28" y="50" class="font-sans subtitle">Phase I constructs and validates a frozen SOTA agent system from messy relational data; Phase II executes detached, SHA-256 verified inference with human-in-the-loop governance.</text>
-  <line x1="28" y1="64" x2="1252" y2="64" stroke="#e4e4e7" stroke-width="1"/>
+  <!-- ==================== 左侧：离线构建工厂 ==================== -->
+  <rect x="24" y="24" width="530" height="332" rx="12" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="42" y="40" width="168" height="24" rx="6" fill="#f4f4f5" stroke="#e4e4e7"/>
+  <text x="54" y="56" class="sans zone">阶段一 · 离线构建工厂</text>
 
-  <!-- ==================== ZONE 1: OFFLINE BUILD FACTORY ==================== -->
-  <rect x="28" y="82" width="548" height="444" rx="12" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <rect x="44" y="96" width="234" height="24" rx="6" fill="#f4f4f5" stroke="#e4e4e7" stroke-width="1"/>
-  <text x="56" y="112" class="font-sans zone-label">Phase I · Offline Build Factory (/builder)</text>
+  <!-- 输入 -->
+  <rect x="44" y="92" width="122" height="58" rx="8" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.2"/>
+  <text x="105" y="117" text-anchor="middle" class="sans node">企业数据</text>
+  <text x="105" y="135" text-anchor="middle" class="sans sub">多表 / 原始 CSV</text>
 
-  <!-- Inputs -->
-  <g filter="url(#card-shadow)">
-    <rect x="46" y="138" width="150" height="66" rx="8" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.2"/>
-    <text x="58" y="160" class="font-sans node-title">Enterprise Data</text>
-    <text x="58" y="176" class="font-sans node-sub">Olist 9 Tables / Raw CSV</text>
-    <text x="58" y="191" class="font-mono node-mono">1.55M rows · messy schema</text>
-  </g>
-  <g filter="url(#card-shadow)">
-    <rect x="46" y="220" width="150" height="56" rx="8" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.2"/>
-    <text x="58" y="242" class="font-sans node-title">Business Brief</text>
-    <text x="58" y="258" class="font-sans node-sub">Goal · Risk · Approval Policy</text>
-  </g>
+  <rect x="44" y="172" width="122" height="58" rx="8" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.2"/>
+  <text x="105" y="197" text-anchor="middle" class="sans node">业务说明</text>
+  <text x="105" y="215" text-anchor="middle" class="sans sub">目标与审批约束</text>
 
-  <!-- Stage 1: Data Agent -->
-  <g filter="url(#card-shadow)">
-    <rect x="226" y="138" width="160" height="82" rx="8" fill="#ffffff" stroke="#09090b" stroke-width="1.3"/>
-    <rect x="236" y="147" width="46" height="16" rx="4" fill="#09090b"/>
-    <text x="242" y="158" class="font-mono badge-text">STAGE 1</text>
-    <text x="236" y="179" class="font-sans node-title">Data Processing Agent</text>
-    <text x="236" y="195" class="font-sans node-sub">Anti-Fanout Join · Cleaning</text>
-    <text x="236" y="209" class="font-sans node-sub">PII Redaction · Knowledge</text>
-  </g>
+  <!-- 数据处理 Agent -->
+  <rect x="200" y="92" width="146" height="58" rx="8" fill="#ffffff" stroke="#09090b" stroke-width="1.3"/>
+  <text x="273" y="117" text-anchor="middle" class="sans node">数据处理 Agent</text>
+  <text x="273" y="135" text-anchor="middle" class="sans sub">清洗 · 语义层 · 脱敏</text>
 
-  <!-- Stage 2: Business Orchestrator -->
-  <g filter="url(#card-shadow)">
-    <rect x="226" y="242" width="160" height="92" rx="8" fill="#ffffff" stroke="#09090b" stroke-width="1.3"/>
-    <rect x="236" y="251" width="46" height="16" rx="4" fill="#09090b"/>
-    <text x="242" y="262" class="font-mono badge-text">STAGE 2</text>
-    <text x="236" y="283" class="font-sans node-title">Business Orchestrator</text>
-    <text x="236" y="299" class="font-sans node-sub">Local Engine / Codex CLI</text>
-    <text x="236" y="313" class="font-mono node-mono">3-Role Native Multi-Agent</text>
-    <text x="236" y="326" class="font-sans node-sub">Privacy: Schema + Stats Only</text>
-  </g>
+  <!-- 业务编排 Agent -->
+  <rect x="200" y="172" width="146" height="58" rx="8" fill="#ffffff" stroke="#09090b" stroke-width="1.3"/>
+  <text x="273" y="197" text-anchor="middle" class="sans node">业务编排 Agent</text>
+  <text x="273" y="215" text-anchor="middle" class="sans sub">本地 / Codex 协同</text>
 
-  <!-- Pre-built SOTA Skill Library -->
-  <g filter="url(#card-shadow)">
-    <rect x="46" y="358" width="340" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
-    <text x="60" y="379" class="font-sans node-title">Pre-built SOTA Skill Library (10 Modular Skills)</text>
-    <rect x="60" y="390" width="96" height="20" rx="4" fill="#ffffff" stroke="#e4e4e7"/>
-    <text x="68" y="404" class="font-mono node-mono">Semantic Join</text>
-    <rect x="163" y="390" width="96" height="20" rx="4" fill="#ffffff" stroke="#e4e4e7"/>
-    <text x="171" y="404" class="font-mono node-mono">PII Sanitizer</text>
-    <rect x="266" y="390" width="108" height="20" rx="4" fill="#ffffff" stroke="#e4e4e7"/>
-    <text x="274" y="404" class="font-mono node-mono">HistGBDT Clf/Reg</text>
-    <rect x="60" y="416" width="96" height="20" rx="4" fill="#ffffff" stroke="#e4e4e7"/>
-    <text x="68" y="430" class="font-mono node-mono">TF-IDF Review</text>
-    <rect x="163" y="416" width="96" height="20" rx="4" fill="#ffffff" stroke="#e4e4e7"/>
-    <text x="171" y="430" class="font-mono node-mono">IsolationForest</text>
-    <rect x="266" y="416" width="108" height="20" rx="4" fill="#ffffff" stroke="#e4e4e7"/>
-    <text x="274" y="430" class="font-mono node-mono">ROP / PSI Guard</text>
-  </g>
+  <!-- 预置 SOTA Skill 库 -->
+  <rect x="200" y="264" width="146" height="58" rx="8" fill="#f4f4f5" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="273" y="289" text-anchor="middle" class="sans node">预置 SOTA Skill 库</text>
+  <text x="273" y="307" text-anchor="middle" class="sans sub">10 类成熟算法组件</text>
 
-  <!-- Stage 3 & 4: Sub-Agents + Eval Gate -->
-  <g filter="url(#card-shadow)">
-    <rect x="414" y="138" width="146" height="122" rx="8" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.2"/>
-    <rect x="424" y="147" width="46" height="16" rx="4" fill="#3f3f46"/>
-    <text x="430" y="158" class="font-mono badge-text">STAGE 3</text>
-    <text x="424" y="179" class="font-sans node-title">3 Runtime Agents</text>
-    <text x="424" y="196" class="font-sans node-sub">• Guard &amp; Drift Agent</text>
-    <text x="424" y="211" class="font-sans node-sub">• Risk ML Agent</text>
-    <text x="424" y="226" class="font-sans node-sub">• Attribution Advisor</text>
-    <text x="424" y="246" class="font-mono node-mono">50/25/25 Time Split</text>
-  </g>
+  <!-- 盲测门禁 -->
+  <rect x="382" y="132" width="150" height="138" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="457" y="166" text-anchor="middle" class="sans node" style="fill:#065f46;">子 Agent 拟合</text>
+  <text x="457" y="185" text-anchor="middle" class="sans sub" style="fill:#047857;">按时间零泄露切分</text>
+  <line x1="402" y1="202" x2="512" y2="202" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="457" y="226" text-anchor="middle" class="sans node" style="fill:#065f46;">独立盲测门禁</text>
+  <text x="457" y="246" text-anchor="middle" class="sans sub" style="fill:#047857;">超越基线 · 合规验收</text>
 
-  <g filter="url(#card-shadow)">
-    <rect x="414" y="286" width="146" height="158" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
-    <rect x="424" y="295" width="68" height="16" rx="4" fill="#059669"/>
-    <text x="430" y="306" class="font-mono badge-text">EVAL GATE</text>
-    <text x="424" y="327" class="font-sans node-title">Holdout Blind Test</text>
-    <text x="424" y="344" class="font-sans node-sub">✓ Point-in-Time Split</text>
-    <text x="424" y="359" class="font-sans node-sub">✓ Beat Naive Baseline</text>
-    <text x="424" y="374" class="font-sans node-sub">✓ Zero PII Leakage</text>
-    <text x="424" y="389" class="font-sans node-sub">✓ PSI Drift &lt; Threshold</text>
-    <line x1="424" y1="402" x2="548" y2="402" stroke="#a7f3d0" stroke-width="1"/>
-    <text x="424" y="418" class="font-mono node-mono" style="fill:#047857;">Olist: AUC 0.6793</text>
-    <text x="424" y="433" class="font-mono node-mono" style="fill:#047857;">MAE -45.8% vs Official</text>
-  </g>
+  <!-- 左侧连线 -->
+  <line x1="166" y1="121" x2="198" y2="121" stroke="#3f3f46" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="166" y1="201" x2="198" y2="201" stroke="#3f3f46" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="273" y1="150" x2="273" y2="170" stroke="#3f3f46" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="262" y1="230" x2="262" y2="262" stroke="#3f3f46" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+  <line x1="284" y1="264" x2="284" y2="232" stroke="#3f3f46" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+  <line x1="346" y1="201" x2="380" y2="201" stroke="#3f3f46" stroke-width="1.3" marker-end="url(#arr)"/>
 
-  <!-- Arrows inside Zone 1 -->
-  <line x1="196" y1="171" x2="224" y2="171" stroke="#3f3f46" stroke-width="1.4" marker-end="url(#arrow)"/>
-  <path d="M 196 248 L 210 248 L 210 282 L 224 282" fill="none" stroke="#3f3f46" stroke-width="1.4" marker-end="url(#arrow)"/>
-  <line x1="306" y1="220" x2="306" y2="240" stroke="#3f3f46" stroke-width="1.4" marker-end="url(#arrow)"/>
-  <line x1="306" y1="358" x2="306" y2="336" stroke="#3f3f46" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arrow)"/>
-  <line x1="330" y1="334" x2="330" y2="356" stroke="#3f3f46" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arrow)"/>
-  <path d="M 386 286 L 400 286 L 400 198 L 412 198" fill="none" stroke="#3f3f46" stroke-width="1.4" marker-end="url(#arrow)"/>
-  <line x1="487" y1="260" x2="487" y2="284" stroke="#3f3f46" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <!-- ==================== 中间：冻结交付包 ==================== -->
+  <rect x="590" y="112" width="142" height="156" rx="10" fill="#09090b"/>
+  <text x="661" y="150" text-anchor="middle" class="sans white-node">冻结交付包</text>
+  <line x1="612" y1="166" x2="710" y2="166" stroke="#27272a" stroke-width="1"/>
+  <text x="661" y="190" text-anchor="middle" class="sans white-sub">清洗管线 · 知识卡</text>
+  <text x="661" y="210" text-anchor="middle" class="sans white-sub">冻结 SOTA 模型</text>
+  <text x="661" y="230" text-anchor="middle" class="sans white-sub">SHA-256 防篡改</text>
+  <rect x="608" y="242" width="106" height="18" rx="4" fill="#27272a"/>
+  <text x="661" y="255" text-anchor="middle" class="sans" style="font-size:10px;font-weight:600;fill:#a7f3d0;">脱离构建台独立运行</text>
 
-  <text x="46" y="476" class="font-sans node-sub">Strict Isolation: Raw enterprise rows stay local; Codex receives schema &amp; aggregate statistics only.</text>
-  <text x="46" y="494" class="font-mono node-mono">Artifacts logged: codex_plan.json · codex.jsonl · eval_report.json</text>
+  <!-- 中间主连线 -->
+  <line x1="532" y1="201" x2="588" y2="201" stroke="#09090b" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="560" y="191" text-anchor="middle" class="sans edge">冻结</text>
+  <line x1="732" y1="201" x2="768" y2="201" stroke="#09090b" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="750" y="191" text-anchor="middle" class="sans edge">验真</text>
 
-  <!-- ==================== CENTER BRIDGE: FROZEN ARTIFACT ==================== -->
-  <g filter="url(#card-shadow)">
-    <rect x="606" y="160" width="168" height="236" rx="10" fill="#ffffff" stroke="#09090b" stroke-width="1.8"/>
-    <rect x="606" y="160" width="168" height="36" rx="10" fill="#09090b"/>
-    <rect x="606" y="182" width="168" height="14" fill="#09090b"/>
-    <text x="620" y="183" class="font-sans" style="font-size:12px;font-weight:700;fill:#ffffff;">Frozen Export Bundle</text>
-    <text x="620" y="216" class="font-mono node-mono" style="fill:#09090b;">agentos-frozen-*.zip</text>
-    <line x1="620" y1="226" x2="760" y2="226" stroke="#e4e4e7" stroke-width="1"/>
-    <text x="620" y="245" class="font-mono node-mono">• manifest.json</text>
-    <text x="620" y="263" class="font-mono node-mono">• cleaning_pipeline.json</text>
-    <text x="620" y="281" class="font-mono node-mono">• business_knowledge.json</text>
-    <text x="620" y="299" class="font-mono node-mono">• agent_graph.json</text>
-    <text x="620" y="317" class="font-mono node-mono" style="fill:#059669;font-weight:700;">• gbdt_model.joblib</text>
-    <text x="620" y="335" class="font-mono node-mono">• checksums.json</text>
-    <rect x="620" y="352" width="140" height="28" rx="6" fill="#f4f4f5" stroke="#d4d4d8"/>
-    <text x="633" y="370" class="font-sans" style="font-size:10.5px;font-weight:700;fill:#18181b;">Detached from Codex</text>
-  </g>
+  <!-- ==================== 右侧：独立客户交付 ==================== -->
+  <rect x="770" y="24" width="406" height="332" rx="12" fill="url(#dots)" stroke="#d4d4d8" stroke-width="1.2"/>
+  <rect x="770" y="24" width="406" height="332" rx="12" fill="#fafafa" fill-opacity="0.58" stroke="#d4d4d8" stroke-width="1.2"/>
+  <rect x="788" y="40" width="168" height="24" rx="6" fill="#ffffff" stroke="#e4e4e7"/>
+  <text x="800" y="56" class="sans zone">阶段二 · 独立客户交付</text>
 
-  <!-- Bridge Arrows -->
-  <path d="M 560 365 L 584 365 L 584 278 L 604 278" fill="none" stroke="#09090b" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
-  <text x="568" y="424" class="font-sans edge-label">Freeze</text>
-  <line x1="774" y1="278" x2="804" y2="278" stroke="#09090b" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
-  <text x="777" y="268" class="font-mono edge-label">SHA-256</text>
+  <!-- 2x2 清晰运行链路 -->
+  <rect x="792" y="92" width="168" height="68" rx="8" fill="#ffffff" stroke="#09090b" stroke-width="1.3"/>
+  <text x="876" y="121" text-anchor="middle" class="sans node">1. 前置合规门禁</text>
+  <text x="876" y="141" text-anchor="middle" class="sans sub">脱敏 · 缺数安全熔断</text>
 
-  <!-- ==================== ZONE 2: STANDALONE DELIVERY RUNTIME ==================== -->
-  <rect x="806" y="82" width="446" height="444" rx="12" fill="url(#dot-grid)" stroke="#d4d4d8" stroke-width="1.2"/>
-  <rect x="806" y="82" width="446" height="444" rx="12" fill="#fafafa" fill-opacity="0.55" stroke="#d4d4d8" stroke-width="1.2"/>
-  <rect x="822" y="96" width="272" height="24" rx="6" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/>
-  <text x="834" y="112" class="font-sans zone-label">Phase II · Standalone Delivery Runtime (/deliver)</text>
+  <rect x="988" y="92" width="168" height="68" rx="8" fill="#ffffff" stroke="#09090b" stroke-width="1.3"/>
+  <text x="1072" y="121" text-anchor="middle" class="sans node">2. 冻结模型排序</text>
+  <text x="1072" y="141" text-anchor="middle" class="sans sub">加载模型真实批处理</text>
 
-  <!-- Daily Input -->
-  <g filter="url(#card-shadow)">
-    <rect x="826" y="134" width="406" height="44" rx="8" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.2"/>
-    <text x="840" y="153" class="font-sans node-title">Daily Customer Input</text>
-    <text x="840" y="169" class="font-sans node-sub">New Batch CSV (unseen orders / snapshots) + Optional Daily Business Note</text>
-  </g>
+  <rect x="988" y="196" width="168" height="68" rx="8" fill="#ffffff" stroke="#09090b" stroke-width="1.3"/>
+  <text x="1072" y="225" text-anchor="middle" class="sans node">3. 证据研判顾问</text>
+  <text x="1072" y="245" text-anchor="middle" class="sans sub">外部 LLM / 模板兜底</text>
 
-  <!-- Agent 1: Compliance Guard -->
-  <g filter="url(#card-shadow)">
-    <rect x="826" y="198" width="268" height="64" rx="8" fill="#ffffff" stroke="#09090b" stroke-width="1.3"/>
-    <text x="838" y="218" class="font-sans node-title">Agent 1 · Pre-Flight Compliance Guard</text>
-    <text x="838" y="235" class="font-sans node-sub">Frozen Cleaning · PII Strip · Missing &gt;20% Check</text>
-    <text x="838" y="251" class="font-mono node-mono" style="fill:#059669;">Deterministic · 0 LLM Tokens</text>
-  </g>
+  <rect x="792" y="196" width="168" height="68" rx="8" fill="#09090b"/>
+  <text x="876" y="225" text-anchor="middle" class="sans white-node">4. 人工审批交付</text>
+  <text x="876" y="245" text-anchor="middle" class="sans white-sub">回执 · Excel · 晨报</text>
 
-  <!-- Circuit Breaker Branch -->
-  <g filter="url(#card-shadow)">
-    <rect x="1118" y="198" width="114" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
-    <text x="1129" y="220" class="font-sans node-title" style="fill:#b45309;">Safe Halt</text>
-    <text x="1129" y="236" class="font-sans node-sub" style="fill:#92400e;">Circuit Breaker</text>
-    <text x="1129" y="250" class="font-sans node-sub" style="fill:#92400e;">Zero Hallucination</text>
-  </g>
-  <line x1="1094" y1="230" x2="1116" y2="230" stroke="#d97706" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#arrow-amber)"/>
+  <!-- 底部输入条 -->
+  <rect x="792" y="290" width="364" height="44" rx="8" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.2"/>
+  <text x="974" y="317" text-anchor="middle" class="sans sub" style="fill:#3f3f46;font-weight:600;">输入：今日新批次 CSV + 今日业务说明</text>
 
-  <!-- Agent 2: Frozen Model Scorer -->
-  <g filter="url(#card-shadow)">
-    <rect x="826" y="282" width="406" height="64" rx="8" fill="#ffffff" stroke="#09090b" stroke-width="1.3"/>
-    <text x="838" y="302" class="font-sans node-title">Agent 2 · Batch SOTA Risk Scorer</text>
-    <text x="838" y="319" class="font-sans node-sub">Load SHA-256 Verified gbdt_model.joblib → predict_proba() &amp; Delivery Days</text>
-    <text x="838" y="335" class="font-mono node-mono">Scores all rows in ms → Filters Top-K High-Risk Cases</text>
-  </g>
-
-  <!-- Agent 3: LLM Advisor + Fallback -->
-  <g filter="url(#card-shadow)">
-    <rect x="826" y="366" width="406" height="64" rx="8" fill="#ffffff" stroke="#09090b" stroke-width="1.3"/>
-    <text x="838" y="386" class="font-sans node-title">Agent 3 · Grounded Evidence Advisor</text>
-    <text x="838" y="403" class="font-sans node-sub">OpenAI-Compatible LLM (DeepSeek / Qwen / OpenAI / Ollama) on Top-K Only</text>
-    <text x="838" y="419" class="font-mono node-mono" style="fill:#059669;">Auto Deterministic Template Fallback · Strict Fact/Clue Grounding</text>
-  </g>
-
-  <!-- Step 4: Human-in-the-Loop -->
-  <g filter="url(#card-shadow)">
-    <rect x="826" y="450" width="406" height="58" rx="8" fill="#09090b" stroke="#09090b" stroke-width="1.3"/>
-    <text x="838" y="472" class="font-sans" style="font-size:12.5px;font-weight:700;fill:#ffffff;">Step 4 · Human-in-the-Loop Governance &amp; Delivery</text>
-    <text x="838" y="491" class="font-sans" style="font-size:10.5px;fill:#d4d4d8;">Approve / Escalate · Audit Receipts (RCP-*) · Excel CSV Export · Morning Briefing</text>
-  </g>
-
-  <!-- Vertical Arrows inside Zone 2 -->
-  <line x1="960" y1="178" x2="960" y2="196" stroke="#3f3f46" stroke-width="1.4" marker-end="url(#arrow)"/>
-  <line x1="960" y1="262" x2="960" y2="280" stroke="#3f3f46" stroke-width="1.4" marker-end="url(#arrow)"/>
-  <line x1="1029" y1="346" x2="1029" y2="364" stroke="#3f3f46" stroke-width="1.4" marker-end="url(#arrow)"/>
-  <line x1="1029" y1="430" x2="1029" y2="448" stroke="#3f3f46" stroke-width="1.4" marker-end="url(#arrow)"/>
-
-  <!-- Footer Caption -->
-  <text x="28" y="546" class="font-mono" style="font-size:10px;fill:#71717a;">Figure 1: AgentOS v3.0 End-to-End Architecture — Build-Time SOTA Exploration &amp; Holdout Verification vs. Detached Zero-Leakage Runtime Delivery.</text>
+  <!-- 右侧蛇形连线 -->
+  <line x1="960" y1="126" x2="986" y2="126" stroke="#3f3f46" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="1072" y1="160" x2="1072" y2="194" stroke="#3f3f46" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="988" y1="230" x2="962" y2="230" stroke="#3f3f46" stroke-width="1.3" marker-end="url(#arr)"/>
 </svg>
