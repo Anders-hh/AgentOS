@@ -181,8 +181,9 @@ flowchart TB
    # 一键拉取完整 Olist 9 张官方表（约 122 MB，保存至 agentos/data/olist/）
    python download_olist.py
 
-   # 启动本地 Web 服务（默认监听 http://127.0.0.1:8766）
-   python app.py serve
+   # 启动本地 Web 服务并自动在浏览器打开构建工厂（http://127.0.0.1:8766/builder）
+   python app.py serve --open
+   # Windows 也可直接双击 agentos\启动工作台.cmd 一键启动
    ```
 
 2. **可选：如要启用「模式 B · Codex 原生多 Agent」**
