@@ -445,10 +445,12 @@ def main():
     stop = threading.Event()
     threading.Thread(target=expert_ops.scheduler, args=(stop,), daemon=True).start()
     url = f"http://127.0.0.1:{server.server_port}"
-    print(f"AgentOS {url}", flush=True)
+    builder_url = f"{url}/builder"
+    print(f"AgentOS Builder: {builder_url}", flush=True)
+    print(f"AgentOS Deliver: {url}/deliver", flush=True)
     if getattr(args, "open", False):
         import webbrowser
-        threading.Thread(target=webbrowser.open, args=(url,), daemon=True).start()
+        threading.Thread(target=webbrowser.open, args=(builder_url,), daemon=True).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
