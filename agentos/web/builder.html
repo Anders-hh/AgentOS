@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AgentOS · 构建工厂</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/builder.css">
+  <script defer src="/builder.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="/builder">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </span>
+        <span>AgentOS</span>
+      </a>
+      <span class="divider-v" aria-hidden="true"></span>
+      <span class="page-tag">构建工厂</span>
+      <div class="history-switcher">
+        <select id="history-select" aria-label="切换历史构建记录">
+          <option value="">暂无构建记录</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="open-create-btn" class="btn-solid" type="button">
+        <svg class="ico-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>新建构建</span>
+      </button>
+      <a id="open-deliver" class="btn-outline" hidden target="_blank" rel="noopener">
+        <span>客户交付页</span>
+        <svg class="ico-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+      <details class="more-menu">
+        <summary class="btn-ghost" aria-label="更多操作">
+          <span>更多</span>
+          <svg class="ico-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="menu-pop">
+          <a id="download-bundle" hidden download>导出冻结包 (.zip)</a>
+          <a href="/deliver">进入最新客户交付页</a>
+          <a href="/discover">旧版 · 自主发现</a>
+          <a href="/studio">旧版 · 工作流 Studio</a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <!-- Full-Width Centered Main Stage (Plan B) -->
+  <main class="stage-wrap">
+    <section id="empty-stage" class="card empty-card">
+      <div class="empty-icon" aria-hidden="true">
+        <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <h2>尚未创建构建任务</h2>
+      <p class="meta-text">点击右上角「新建构建」，选择数据集与业务说明即可启动全流程。</p>
+      <button id="empty-create-btn" class="btn-solid empty-cta" type="button">新建构建</button>
+    </section>
+
+    <div id="workspace" hidden>
+      <!-- 1. Crisp Executive Header -->
+      <section class="hero-bar">
+        <div class="hero-left">
+          <div class="hero-status-row">
+            <span id="build-status-badge" class="status-pill"><span class="signal-dot"></span>已冻结</span>
+            <span id="bundle-hash" class="mono-meta" hidden></span>
+          </div>
+          <h1 id="build-title">正在加载...</h1>
+        </div>
+        <div id="hero-actions" class="hero-actions"></div>
+      </section>
+
+      <!-- 2. Signature Dot-Grid 5-Step Engineering Pipeline Canvas -->
+      <section class="card pipeline-shell">
+        <div class="row-between pipeline-head">
+          <span class="eyebrow">构建流水线</span>
+          <div class="pipeline-head-right">
+            <span id="live-elapsed" class="mono-meta" hidden></span>
+            <button type="button" class="text-link" id="open-timeline-btn">
+              <span>协作日志</span>
+              <svg class="ico-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="live-progress-wrap" class="live-progress" hidden>
+          <div class="live-progress-bar"><div id="live-progress-fill" class="live-progress-fill"></div></div>
+          <div class="live-ticker">
+            <span class="ticker-dot" aria-hidden="true"></span>
+            <span id="live-ticker-text" class="ticker-text">正在初始化构建流水线...</span>
+            <span id="live-pct" class="mono-meta">0%</span>
+          </div>
+        </div>
+
+        <div class="pipeline-canvas">
+          <div class="pipeline-track" id="stepper">
+            <button type="button" class="pipe-node" data-drawer="data" data-stage="data_agent">
+              <div class="pipe-node-top">
+                <span class="pipe-icon" data-dot="data_agent">
+                  <svg class="ico-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                </span>
+                <span class="pipe-status-dot" data-signal="data_agent"></span>
+              </div>
+              <strong>数据处理 Agent</strong>
+              <small id="meta-data-agent">清洗与语义层</small>
+            </button>
+
+            <div class="pipe-edge" aria-hidden="true"></div>
+
+            <button type="button" class="pipe-node" data-drawer="skills" data-stage="sota_skills">
+              <div class="pipe-node-top">
+                <span class="pipe-icon" data-dot="sota_skills">
+                  <svg class="ico-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+                </span>
+                <span class="pipe-status-dot" data-signal="sota_skills"></span>
+              </div>
+              <strong>预置 SOTA Skills</strong>
+              <small id="meta-skills">自动选型与拟合</small>
+            </button>
+
+            <div class="pipe-edge" aria-hidden="true"></div>
+
+            <button type="button" class="pipe-node" data-drawer="agents" data-stage="sub_agents">
+              <div class="pipe-node-top">
+                <span class="pipe-icon" data-dot="sub_agents">
+                  <svg class="ico-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <span class="pipe-status-dot" data-signal="sub_agents"></span>
+              </div>
+              <strong>3 个运行期子 Agent</strong>
+              <small id="meta-sub">感知 · 归因 · 合规</small>
+            </button>
+
+            <div class="pipe-edge" aria-hidden="true"></div>
+
+            <button type="button" class="pipe-node" data-drawer="gate" data-stage="eval_gate">
+              <div class="pipe-node-top">
+                <span class="pipe-icon" data-dot="eval_gate">
+                  <svg class="ico-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </span>
+                <span class="pipe-status-dot" data-signal="eval_gate"></span>
+              </div>
+              <strong>独立盲测门禁</strong>
+              <small id="meta-eval">零泄露对照验收</small>
+            </button>
+
+            <div class="pipe-edge" aria-hidden="true"></div>
+
+            <button type="button" class="pipe-node" data-drawer="export" data-stage="freeze_export">
+              <div class="pipe-node-top">
+                <span class="pipe-icon" data-dot="freeze_export">
+                  <svg class="ico-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                </span>
+                <span class="pipe-status-dot" data-signal="freeze_export"></span>
+              </div>
+              <strong>冻结导出系统</strong>
+              <small id="meta-export">独立可部署包</small>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Three Equal-Weight Swiss KPI Cards -->
+      <section class="metrics-grid" id="metrics-row"></section>
+
+      <!-- 4. Monochrome Baseline Comparison Card -->
+      <section class="card" id="compare-card"></section>
+
+      <!-- 5. Clean Compact Alert Preview List -->
+      <section class="card">
+        <div class="row-between list-head">
+          <h2 class="section-title">留出盲测高风险预警抽样</h2>
+          <div class="quick-links">
+            <button type="button" class="btn-chip" data-open-drawer="data">数据与知识</button>
+            <button type="button" class="btn-chip" data-open-drawer="skills">SOTA Skills</button>
+            <button type="button" class="btn-chip" data-open-drawer="agents">子 Agent</button>
+          </div>
+        </div>
+        <div id="preview-list" class="clean-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Right Slide-Over Drawer 1: New Build Configuration (Plan B) -->
+  <div id="create-drawer-backdrop" class="drawer-backdrop" hidden>
+    <aside class="drawer drawer-narrow" role="dialog" aria-modal="true" aria-labelledby="create-drawer-title">
+      <div class="drawer-head">
+        <div>
+          <span class="eyebrow">配置任务</span>
+          <h2 id="create-drawer-title">新建构建</h2>
+        </div>
+        <button id="create-drawer-close" class="icon-btn" type="button" aria-label="关闭配置抽屉">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <div class="field-group">
+          <label class="label" for="preset-select">数据来源</label>
+          <select id="preset-select"></select>
+        </div>
+
+        <div id="custom-upload" class="field-group" hidden>
+          <label class="file-btn" for="csv-file">
+            <input id="csv-file" type="file" accept=".csv,text/csv">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span id="file-label">选择本地 CSV 文件</span>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <label class="label" for="brief">业务说明</label>
+          <textarea id="brief" rows="5" placeholder="说明业务目标、关注风险与审批要求..."></textarea>
+        </div>
+
+        <details class="advanced">
+          <summary>
+            <svg class="ico-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            <span>高级选项</span>
+          </summary>
+          <div class="adv-grid">
+            <div>
+              <label class="label" for="mode">编排方式</label>
+              <select id="mode">
+                <option value="local">内置编排 + SOTA</option>
+                <option value="codex">Codex 多 Agent</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="top-k">每日 Top-K</label>
+              <input id="top-k" type="number" min="2" max="20" value="8">
+            </div>
+          </div>
+        </details>
+
+        <button id="run-btn" class="btn-primary run-cta" type="button">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span id="run-btn-text">开始构建与盲测</span>
+        </button>
+        <div id="form-error" class="error-msg" role="alert" hidden></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Right Slide-Over Drawer 2: Stage & Evidence Inspection -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <div>
+          <span id="drawer-eyebrow" class="eyebrow">详情检视</span>
+          <h2 id="drawer-title">详情</h2>
+        </div>
+        <button id="drawer-close" class="icon-btn" type="button" aria-label="关闭详情抽屉">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </aside>
+  </div>
+</body>
+</html>

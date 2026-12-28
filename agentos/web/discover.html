@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>从数据开始 · AgentOS</title>
+  <link rel="stylesheet" href="/discover.css">
+  <script defer src="/discover.js"></script>
+</head>
+<body>
+  <header><div><b>AgentOS</b> / 自主专家</div><a href="/studio">返回工作流 Studio ↗</a></header>
+  <main>
+    <aside>
+      <form id="build">
+        <h1>从数据开始</h1>
+        <p>上传一张每日快照表，包含对象标识、一个日期列和可观测的数值字段。</p>
+        <label class="file">选择 UTF-8 CSV<input required id="source" type="file" accept=".csv"></label>
+        <a href="/api/studio/discovery/example" download>下载合成示例表 ↓</a>
+        <label class="check"><input id="single" type="checkbox">单 Agent 构建（默认由 Codex 协调三个审阅角色）</label>
+        <label class="check"><input id="consent" type="checkbox" required>允许将开发字段名、类型、时间范围、数值统计及验证命中数发送给 Codex</label>
+        <button class="primary">探索并构建</button>
+      </form>
+      <details id="legacy">
+        <summary>旧版流程对照</summary>
+        <small>使用各自的示例数据独立回放。不同任务的得分不能直接比较。</small>
+        <div id="legacy-list"></div>
+      </details>
+      <h2>构建记录</h2>
+      <nav id="versions"></nav>
+    </aside>
+    <article>
+      <div role="alert" id="error"></div>
+      <section id="empty">
+        <h2>等待数据</h2><p>构建后可在此查看价值方向、计算图与留出结果。</p>
+      </section>
+      <div id="detail" hidden>
+        <div class="row"><span id="state"></span><a id="download" hidden>下载专家包 ↓</a></div>
+        <h1 id="name"></h1>
+        <p id="reason"></p>
+        <div class="tabs">
+          <button data-view="ideas">价值发现</button><button data-view="flow">执行图</button>
+          <button data-view="evaluation">独立验证</button><button data-view="ops">影子运行</button>
+        </div>
+        <section id="ideas"></section>
+        <section id="flow" hidden></section>
+        <section id="evaluation" hidden>
+          <div id="metrics"></div>
+          <form id="preview">
+            <h2>在新数据上复跑</h2>
+            <p>仅在本机计算。请上传构建期之后的快照，包含足够的历史天数，查看最后一天的复核排序。</p>
+            <input id="sample" type="file" required accept=".csv">
+            <button>复跑专家</button>
+          </form>
+          <div id="ranked" aria-live="polite"></div>
+        </section>
+        <section id="ops" hidden>
+          <p id="route"></p>
+          <div class="controls">
+            <button id="activate">批准只读影子运行</button><button id="pause">暂停</button>
+            <button id="rollback">回滚</button>
+          </div>
+          <form id="increment">
+            <label class="file">新增完整日快照<input id="batch" type="file" required accept=".csv"></label>
+            <button>加入调度队列</button>
+          </form>
+          <div id="online"></div>
+        </section>
+        <section><h2>构建时间线</h2><div id="events"></div></section>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

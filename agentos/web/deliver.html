@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>专属数字专家 · AgentOS</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/deliver.css">
+  <script defer src="/deliver.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      </span>
+      <div class="title-wrap">
+        <div class="title-row">
+          <h1 id="expert-name">正在加载专属专家...</h1>
+          <span class="trust-pill"><span class="dot"></span>已冻结独立运行</span>
+        </div>
+        <span id="expert-meta" class="meta-text"></span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button id="open-briefing" class="btn-outline" type="button" disabled>
+        <svg class="ico-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>晨报预览</span>
+      </button>
+      <a id="export-csv-top" class="btn-solid" hidden download>
+        <svg class="ico-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>导出待办 Excel</span>
+      </a>
+      <details class="more-menu">
+        <summary class="btn-ghost" aria-label="更多操作">
+          <span>更多</span>
+          <svg class="ico-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="menu-pop">
+          <button type="button" id="open-llm-drawer">Agent 3 模型配置</button>
+          <a id="download-zip" hidden download>下载冻结包 (.zip)</a>
+          <button type="button" id="open-specs-drawer">查看专家能力边界</button>
+          <a href="/builder">返回构建工厂 ↗</a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Customer Input Column -->
+    <aside class="input-col">
+      <section class="card form-card">
+        <h2 class="section-title">导入今日数据</h2>
+
+        <label class="dropzone" id="dropzone" for="file-input">
+          <input id="file-input" type="file" accept=".csv,text/csv">
+          <span class="drop-icon-wrap" aria-hidden="true">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </span>
+          <strong id="drop-title">选择或拖拽 CSV 文件</strong>
+          <span id="drop-sub" class="meta-text"></span>
+        </label>
+
+        <div class="demo-links">
+          <button id="load-clean-sample" class="text-link" type="button">模拟导入新数据</button>
+          <span class="sep">·</span>
+          <button id="load-dirty-sample" class="text-link warn" type="button">测试缺数熔断</button>
+        </div>
+
+        <div class="field-group">
+          <label class="label" for="business-note">今日业务说明（选填）</label>
+          <textarea id="business-note" rows="4" placeholder="例如：大促爆单，优先排查高金额或偏远州延迟订单..."></textarea>
+          <div class="quick-notes" id="quick-notes"></div>
+        </div>
+
+        <button id="run-btn" class="btn-primary run-cta" type="button">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span id="run-btn-text">开始专家诊断</span>
+        </button>
+        <div id="error-box" class="error-msg" role="alert" hidden></div>
+      </section>
+
+      <details class="card collapsible" open>
+        <summary class="row-between">
+          <span class="section-title">今日处理批次</span>
+          <span id="batch-count" class="badge-muted">0</span>
+        </summary>
+        <div id="batch-list" class="batch-list">
+          <p class="meta-text">暂无执行记录</p>
+        </div>
+      </details>
+    </aside>
+
+    <!-- Main Action Workspace -->
+    <main class="work-col">
+      <!-- Frozen Multi-Agent Runtime Workflow Canvas (Dot-Grid) -->
+      <section class="card wf-shell" id="workflow-card">
+        <div class="row-between wf-head">
+          <span class="eyebrow">已冻结多智能体运行工作流</span>
+          <span id="wf-state-label" class="mono-meta">就绪 · 等待数据输入</span>
+        </div>
+        <div class="wf-canvas">
+          <div class="wf-track" id="wf-track"></div>
+        </div>
+      </section>
+
+      <section id="welcome-state" class="card empty-card">
+        <div class="empty-icon" aria-hidden="true">
+          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3>上传今日业务数据，生成高优待办</h3>
+        <p class="meta-text">可点击左侧「模拟导入新数据」即刻体验。</p>
+      </section>
+
+      <section id="safety-alert" class="safety-card" hidden>
+        <span class="safety-icon" aria-hidden="true">
+          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div>
+          <h3>已触发防幻觉安全熔断 · 暂停自动建议</h3>
+          <p id="safety-text"></p>
+        </div>
+      </section>
+
+      <div id="result-area" hidden>
+        <!-- 3 Equal-Weight Swiss KPI Cards -->
+        <section class="kpi-row">
+          <div class="kpi-card">
+            <small>本次扫描记录</small>
+            <strong id="kpi-total">0</strong>
+          </div>
+          <div class="kpi-card">
+            <small>筛出高优待办</small>
+            <strong id="kpi-flagged">0</strong>
+            <span id="kpi-high-sub" class="kpi-sub"></span>
+          </div>
+          <div class="kpi-card">
+            <small>预计今日挽回损失</small>
+            <strong id="kpi-saved" class="signal-emerald">¥0</strong>
+          </div>
+        </section>
+
+        <!-- Master List Card -->
+        <section class="card">
+          <div class="toolbar">
+            <div class="filter-group" id="filters">
+              <button type="button" class="filter-btn active" data-filter="all">全部</button>
+              <button type="button" class="filter-btn" data-filter="pending">待审批</button>
+              <button type="button" class="filter-btn" data-filter="approved">已批准</button>
+              <button type="button" class="filter-btn" data-filter="escalated">已转人工</button>
+            </div>
+          </div>
+
+          <div id="note-banner" class="note-banner" hidden></div>
+          <div id="cases-list" class="clean-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Case Detail Slide-Over Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <div>
+          <span id="drawer-eyebrow" class="eyebrow">案件详情</span>
+          <h2 id="drawer-title">证据与处置</h2>
+        </div>
+        <button id="drawer-close" class="icon-btn" type="button" aria-label="关闭抽屉">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Agent 3 LLM Configuration Slide-Over Drawer -->
+  <div id="llm-drawer-backdrop" class="drawer-backdrop" hidden>
+    <aside class="drawer drawer-narrow" role="dialog" aria-modal="true" aria-labelledby="llm-drawer-title">
+      <div class="drawer-head">
+        <div>
+          <span class="eyebrow">OpenAI 兼容接口 · 自动降级兜底</span>
+          <h2 id="llm-drawer-title">Agent 3 模型配置</h2>
+        </div>
+        <button id="llm-drawer-close" class="icon-btn" type="button" aria-label="关闭模型配置">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <div class="d-box">
+          <label class="toggle-row" for="llm-enabled">
+            <span><strong>启用 LLM 深度研判</strong></span>
+            <input id="llm-enabled" type="checkbox">
+          </label>
+          <div class="meta-text">开启后仅将 Top-K 重点案件摘要与今日业务说明发送至模型；超时或异常自动回退确定性模板。</div>
+        </div>
+
+        <div class="field-group">
+          <label class="label">快捷填充服务商</label>
+          <div class="preset-pills" id="llm-presets">
+            <button type="button" class="btn-chip" data-llm-preset="deepseek">DeepSeek</button>
+            <button type="button" class="btn-chip" data-llm-preset="qwen">通义千问</button>
+            <button type="button" class="btn-chip" data-llm-preset="openai">OpenAI</button>
+            <button type="button" class="btn-chip" data-llm-preset="ollama">本地 Ollama</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="label" for="llm-base-url">Base URL</label>
+          <input id="llm-base-url" type="text" placeholder="https://api.deepseek.com/v1">
+        </div>
+
+        <div class="field-group">
+          <label class="label" for="llm-model">模型名称</label>
+          <input id="llm-model" type="text" placeholder="deepseek-chat / qwen-plus / qwen2.5:7b">
+        </div>
+
+        <div class="field-group">
+          <label class="label" for="llm-api-key">API Key（本地 Ollama 可留空）</label>
+          <input id="llm-api-key" type="password" autocomplete="off" placeholder="留空则保持已保存密钥不变">
+          <div id="llm-key-status" class="meta-text" style="margin-top:6px;"></div>
+        </div>
+
+        <div class="llm-actions">
+          <button id="llm-test-btn" class="btn-outline" type="button">测试连通性</button>
+          <button id="llm-save-btn" class="btn-solid" type="button">保存配置</button>
+        </div>
+        <div id="llm-feedback" class="llm-feedback" hidden></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- WeCom / DingTalk Morning Briefing Modal -->
+  <div id="briefing-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <strong>企微 / 钉钉 · 每日晨报推送预览</strong>
+          <div class="meta-text">每日早 09:00 自动推送至业务负责人群</div>
+        </div>
+        <button id="close-briefing" class="icon-btn" type="button" aria-label="关闭弹窗">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="phone-frame">
+        <div class="chat-header">AgentOS 数字专家机器人</div>
+        <div id="briefing-body" class="chat-card"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

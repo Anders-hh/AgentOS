@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #1b3039; background: #f4f6f6; font: 15px/1.65 system-ui, sans-serif; }
+header, .row, .tabs, .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+header, .row { justify-content: space-between; }
+header { background: #12323b; color: #d9edea; padding: 16px 5vw; }
+header b { font-size: 20px; color: white; margin-right: 10px; }
+header a { color: #acf1dd; }
+main { display: grid; grid-template-columns: 305px minmax(0,1fr); max-width: 1340px; margin: 32px auto; padding: 0 4vw; gap: 30px; }
+article, #build { padding: 26px; border: 1px solid #dce4e5; background: white; border-radius: 12px; }
+article { align-self: start; min-width: 0; overflow-wrap: anywhere; }
+h1 { font-size: 24px; line-height: 1.4; margin: 10px 0; }
+h2 { font-size: 17px; margin: 22px 0 10px; }
+p, .check, .muted { color: #50636d; }
+a { color: #096757; text-underline-offset: 4px; }
+button, input { font: inherit; max-width: 100%; }
+button { background: white; color: #204950; border: 1px solid #c9d6d7; padding: 9px 14px; border-radius: 7px; cursor: pointer; }
+button:hover, button[aria-pressed=true] { background: #e1f4ef; border-color: #19806b; color: #075144; }
+button:disabled { opacity: .52; cursor: default; }
+.primary { width: 100%; background: #096757; color: white; }
+.file { display: block; border: 1px dashed #95b4b3; background: #f5faf9; padding: 12px; margin: 15px 0; border-radius: 8px; }
+input[type=file] { display: block; font-size: 13px; margin-top: 8px; }
+.check { display: block; margin: 20px 0; font-size: 14px; }
+nav button { display: block; width: 100%; margin-bottom: 8px; text-align: left; }
+small { display: block; color: #546971; }
+#state { font-weight: 600; color: #096757; }
+#error { color: #942f16; white-space: pre-wrap; }
+.tabs { padding: 16px 0; border-block: 1px solid #dfe7e8; }
+section { margin-top: 22px; }
+section + section { border-top: 1px solid #dce4e5; }
+.card { border-left: 3px solid #248572; padding: 4px 18px; margin: 20px 0; background: #f6f9f9; }
+.card h2 { margin-top: 8px; }
+code { display: block; color: #135b68; white-space: pre-wrap; }
+details { padding: 10px 0; }
+summary { cursor: pointer; font-weight: 600; }
+.line { border-bottom: 1px solid #e6ecec; padding: 9px 0; }
+@media(max-width: 805px) {
+  main { grid-template-columns: minmax(0,1fr); gap: 16px; margin-top: 18px; }
+  article, #build { padding: 16px; }
+  nav { max-height: 160px; overflow: auto; }
+  .tabs button { flex: 1 0 38%; }
+}

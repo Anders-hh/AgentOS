@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentOS · 工作流 Studio</title>
+  <link rel="stylesheet" href="/studio.css">
+  <script defer src="/studio.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="wordmark" href="/studio"><span class="brand-icon" aria-hidden="true">A</span>AgentOS <span>Studio</span></a>
+    <a class="legacy" href="/discover">从数据开始 ↗</a>
+    <a class="legacy" href="/">数据价值工作台 ↗</a>
+  </header>
+  <main class="workspace">
+    <nav class="workspace-nav" aria-label="工作流视图">
+      <button id="open-build" aria-pressed="true">离线构建</button>
+      <button id="open-replay" aria-pressed="false">在线测试</button>
+      <button id="open-board" aria-pressed="false">基准排行榜</button>
+    </nav>
+    <div id="build-view">
+    <div class="page-heading">
+      <div><p class="section-label">工作流管理</p><h1>离线构建</h1><p class="muted">用训练集构建设计，用验证集检查结果，再发布可执行版本。</p></div>
+      <span id="build-state" class="chip" role="status">未开始</span>
+    </div>
+    <div class="studio-grid">
+      <aside class="surface controls">
+        <h2>构建配置</h2>
+        <form id="build-form">
+          <label for="scenario">业务场景</label>
+          <select id="scenario"><option value="retail">电商订单与售后处置</option><option value="anomaly">单变量时序异常检测</option><option value="fulfillment">供应链订单履约</option></select>
+          <label for="source">数据来源</label>
+          <select id="source"><option value="demo">公开样本 · 按时间切分</option><option value="upload">导入训练 / 验证 CSV</option></select>
+          <div id="upload" hidden>
+            <label for="train">训练集 CSV</label><input id="train" type="file" accept=".csv,text/csv">
+            <label for="validation">验证集 CSV</label><input id="validation" type="file" accept=".csv,text/csv">
+            <p class="muted" id="required-fields"></p>
+          </div>
+          <label for="mode">工作流设计方式</label>
+          <select id="mode"><option value="local">本地规则</option><option value="codex">Codex 多 Agent · GPT‑6 Luna</option></select>
+          <label class="check" id="share-row" hidden><input type="checkbox" id="share">同意发送训练集汇总指标和知识证据</label>
+          <label for="detector" id="detector-label">检测器</label>
+          <select id="detector"><option value="mad">训练集稳健偏差</option><option value="rolling_mad">滚动稳健偏差</option></select>
+          <div id="retail-policy">
+            <label for="retail-method">处置方法</label>
+            <select id="retail-method"><option value="retail_policy">内置零售规则</option><option value="installed">已安装方法</option></select>
+            <label for="return-days">退换货期限（送达后自然日）</label>
+            <input id="return-days" type="number" min="0" max="365" step="1" value="7" required>
+          </div>
+          <button class="primary" id="build-submit">开始构建</button>
+          <p class="error" id="notice" role="alert"></p>
+        </form>
+        <section class="version-list"><h2>已发布版本</h2><div id="versions" class="stack"></div></section>
+      </aside>
+      <div class="stack">
+        <section class="surface overview" id="context"></section>
+        <section class="surface">
+          <div class="card-heading"><div><h2>构建过程</h2><p class="muted">查看构建角色和已记录的任务交接。</p></div></div>
+          <div id="build-graph"></div>
+          <details class="build-evidence">
+            <summary id="build-event-count">查看已记录交接</summary>
+            <div id="build-events" class="events"></div>
+          </details>
+        </section>
+        <section class="surface">
+          <div class="card-heading"><div><h2>执行工作流</h2><p class="muted">选择节点可查看输入、输出、触发条件和运行约束。</p></div><button id="publish" class="primary compact" hidden>发布版本</button></div>
+          <div id="runtime-graph"></div>
+          <div id="node-inspector"></div>
+        </section>
+      </div>
+    </div>
+    </div>
+    <div id="replay-view" hidden>
+      <div class="page-heading">
+        <div><p class="section-label">工作流管理</p><h1>在线测试</h1><p class="muted">用已发布的工作流回放独立测试集。</p></div>
+        <span id="replay-state" class="chip" role="status">未开始</span>
+      </div>
+      <div class="studio-grid">
+        <aside class="surface controls">
+          <h2>回放配置</h2>
+          <form id="replay-form">
+            <label for="replay-version">工作流版本</label><select id="replay-version" required></select>
+            <label for="replay-source">测试集</label>
+            <select id="replay-source"><option value="demo">公开样本 · 留出测试段</option><option value="upload">导入独立测试 CSV</option></select>
+            <div id="test-upload" hidden>
+              <label for="test">测试 CSV</label><input id="test" type="file" accept=".csv,text/csv">
+              <label class="check" id="test-share-row" hidden><input id="test-share" type="checkbox">同意发送告警或订单批次的汇总证据</label>
+            </div>
+            <label for="speed">回放速度</label>
+            <select id="speed"><option value="normal">标准</option><option value="slow">慢速</option><option value="fast">极速</option></select>
+            <button id="replay-submit" class="primary">开始测试</button>
+            <p id="replay-error" class="error" role="alert"></p>
+          </form>
+          <section class="version-list"><h2>测试历史</h2><div id="replay-history" class="stack"></div></section>
+        </aside>
+        <div class="stack">
+          <section class="surface">
+            <div class="card-heading"><h2>运行监控</h2><div id="replay-controls" class="action-row">
+              <button data-action="pause" disabled>暂停</button><button data-action="resume" disabled>继续</button><button data-action="stop" disabled>停止</button>
+            </div></div>
+            <div id="replay-kpis"></div>
+            <div id="replay-nodes" class="graph"></div>
+            <canvas id="replay-trend" height="185" aria-label="最近测试点的结果曲线"></canvas>
+            <div id="latest-result"></div>
+            <div id="latest-review" class="review-result" hidden></div>
+          </section>
+          <section class="surface" id="retail-cases" hidden>
+            <h2>售后案件与模拟工单</h2>
+            <div id="case-list" class="stack"></div>
+          </section>
+          <section class="surface">
+            <div class="card-heading"><h2>输入与执行事件</h2>
+              <select id="event-filter" aria-label="按事件类型筛选">
+                <option value="all">全部事件</option><option value="review">研判与交接</option>
+              </select>
+            </div>
+            <p class="muted">保留最近 150 条事件。展开一条记录可核对输入、交接和输出。</p>
+            <div id="live-events" class="events live-events"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div id="board-view" hidden>
+      <div class="page-heading">
+        <div><p class="section-label">工作流评测</p><h1>基准排行榜</h1><p class="muted">对比逐点检测成绩和严格因果回放结果。</p></div>
+        <button id="board-refresh" class="secondary">刷新结果</button>
+      </div>
+      <div id="board-panels" class="stack" aria-live="polite"></div>
+      <section class="surface">
+        <h2>τ-bench 零售文本</h2>
+        <p class="muted">等待同版本官方协议实测。合成零售案例的结果见在线测试。</p>
+        <a href="https://github.com/sierra-research/tau2-bench/blob/main/docs/running-the-benchmark.md">官方评测协议 ↗</a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

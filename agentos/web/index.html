@@ -1,0 +1,48 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentOS 数据价值工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="mark" aria-hidden="true">A</span> AgentOS <span class="divider"></span><span class="subtitle">数据价值工作台</span></div>
+    <a class="studio-link" href="/discover">从数据开始 →</a>
+    <a class="studio-link" href="/studio">进入工作流 Studio →</a>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <form id="run-form">
+        <h2>运行场景</h2>
+        <label for="scenario">业务场景</label>
+        <select id="scenario"><option value="fulfillment">供应链 · 订单履约</option><option value="anomaly">运维 · CPU 异常检测</option></select>
+        <label for="input">输入数据</label>
+        <select id="input"><option value="demo">公开真实数据</option><option value="csv">导入本地 CSV</option></select>
+        <div id="upload" hidden><label for="file">UTF-8 CSV</label><input type="file" id="file" accept=".csv,text/csv"></div>
+        <details class="schema"><summary>查看所需字段</summary><code id="fields"></code></details>
+        <label for="mode">专家生成方式</label>
+        <select id="mode"><option value="local">本地规则</option><option value="codex">Codex 多 Agent</option></select>
+        <p id="mode-note" class="muted"></p>
+        <button id="run" class="primary" type="submit">运行转换 <span>↗</span></button>
+        <p id="form-error" class="error" role="alert"></p>
+      </form>
+      <div class="history"><h2>运行记录</h2><div id="history"></div></div>
+    </aside>
+    <main>
+      <div class="heading"><div><p class="eyebrow">工作区 / 转换项目</p><h1 id="title">供应链 · 订单履约</h1><p id="source" class="muted"></p></div><span id="status" class="pill" role="status">等待运行</span></div>
+      <nav id="steps" aria-label="转换步骤">
+        <button data-tab="profile">数据处理</button>
+        <button data-tab="metrics" aria-current="page">业务指标</button>
+        <button data-tab="knowledge">知识提取</button>
+        <button data-tab="expert">专家构建</button>
+        <button data-tab="trace">通信与交接</button>
+      </nav>
+      <div id="run-error" class="error" role="alert"></div>
+      <div id="content"></div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# External nested git repo & local agent skills
+codex/
+.agents/
+
+# Local reference materials, pitch decks & archives
+整理资料/
+整理资料.zip
+*.zip
+*.pptx
+SME_业务专家Agent_高价值数据集与知识转化方案(1).md
+框架图.png
+
+# Python caches
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Runtime artifacts, local SQLite, frozen builds & local LLM API keys
+agentos/runs/
+
+# Large public datasets (re-downloadable via agentos/download_olist.py)
+agentos/data/olist/
+agentos/data/orders.csv/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.tmp
