@@ -52,7 +52,7 @@
   <g filter="url(#card-shadow)">
     <rect x="46" y="220" width="150" height="56" rx="8" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.2"/>
     <text x="58" y="242" class="font-sans node-title">Business Brief</text>
-    <text x="58" y="258" class="font-sans node-sub">自然语言目标与审批边界</text>
+    <text x="58" y="258" class="font-sans node-sub">Goal · Risk · Approval Policy</text>
   </g>
 
   <!-- Stage 1: Data Agent -->
@@ -181,7 +181,7 @@
   <g filter="url(#card-shadow)">
     <rect x="1118" y="198" width="114" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
     <text x="1129" y="220" class="font-sans node-title" style="fill:#b45309;">Safe Halt</text>
-    <text x="1129" y="236" class="font-sans node-sub" style="fill:#92400e;">缺数安全熔断</text>
+    <text x="1129" y="236" class="font-sans node-sub" style="fill:#92400e;">Circuit Breaker</text>
     <text x="1129" y="250" class="font-sans node-sub" style="fill:#92400e;">Zero Hallucination</text>
   </g>
   <line x1="1094" y1="230" x2="1116" y2="230" stroke="#d97706" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#arrow-amber)"/>
